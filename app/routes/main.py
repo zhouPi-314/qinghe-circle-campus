@@ -6,15 +6,15 @@ from flask import Blueprint, current_app, g, jsonify, render_template
 from sqlalchemy import text
 
 from app import db
-from app.core.permissions import login_required
 
 bp = Blueprint("main", __name__)
 
 
 @bp.get("/")
-@login_required
 def index():
-    """首页：已登录进入工作区首页；未登录跳转登录页并保留目标。"""
+    """首页：游客查看平台介绍，登录用户进入个人工作区。"""
+    if g.current_user is None:
+        return render_template("landing.html")
     return render_template("home.html", user=g.current_user)
 
 

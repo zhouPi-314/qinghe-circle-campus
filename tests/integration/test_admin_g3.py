@@ -397,14 +397,6 @@ class TestHttpRenderSmoke:
                 uni, db.session.get(Campus, admin_world["campus_id"]), name="冒烟站点"
             )
             assign_manager(station, manager)
-        from tests.integration.test_register_and_login import get_csrf_token
-
-        page = client.get("/", follow_redirects=True).get_data(as_text=True)
-        client.post(
-            "/auth/logout",
-            data={"csrf_token": get_csrf_token(page)},
-            follow_redirects=True,
-        )
         self._login(client, "station_manager", "mgrsmoke", "station1")
         resp = client.get("/charity/projects/new")
         assert resp.status_code == 200

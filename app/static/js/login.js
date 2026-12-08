@@ -145,7 +145,7 @@
       footnoteLink.hidden = true;
     }
 
-    document.title = `${config.label}登录 - 青禾流转`;
+    document.title = `${config.label}登录 - 清荷流转`;
     if (!roleChanged) restoreIdentifier(role);
     syncRole(role);
     return true;

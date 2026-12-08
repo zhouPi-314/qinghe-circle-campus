@@ -94,11 +94,27 @@ class TestLoginRequired:
         location = resp.headers["Location"]
         assert "/auth/login" in location
         assert "next=" in location
+        assert "guest=1" in location
 
-    def test_anonymous_index_redirects_to_login(self, client):
+    def test_anonymous_index_shows_public_landing(self, client):
         resp = client.get("/", follow_redirects=False)
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert "一站式" in html
+        assert "校园循环" in html
+        assert "游客权限不足" not in html
+
+    def test_guest_feature_click_explains_permission_requirement(self, client):
+        resp = client.get("/items", follow_redirects=False)
         assert resp.status_code == 302
-        assert "/auth/login" in resp.headers["Location"]
+        location = resp.headers["Location"]
+        assert "/auth/login" in location
+        assert "guest=1" in location
+        assert "next=" in location
+        page = client.get(location)
+        html = page.get_data(as_text=True)
+        assert "游客权限不足" in html
+        assert "登录或注册" in html
 
     def test_student_profile_shows_role_tag(self, client, app, school):
         login_student(client, school)

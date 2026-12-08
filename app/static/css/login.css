@@ -173,7 +173,7 @@ a { color: inherit; }
   align-items: center;
   gap: 9px;
   margin: 0 0 19px;
-  color: var(--login-blue);
+  color: var(--c-primary-hover);
   font-family: "Bahnschrift", "Cascadia Code", monospace;
   font-size: 12px;
   font-weight: 700;
@@ -576,7 +576,7 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   padding: 5px 11px;
   border: 1px solid color-mix(in srgb, var(--c-primary-bright) 28%, var(--c-divider));
   border-radius: 999px;
-  color: var(--login-blue);
+  color: var(--c-primary-hover);
   background: var(--c-primary-soft);
   font-size: 12px;
   font-weight: 700;
@@ -823,6 +823,57 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   margin: -6px 0 14px;
   padding: 9px 12px;
 }
+
+.guest-access-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin: 0 0 14px;
+  padding: 12px 13px;
+  border: 1px solid color-mix(in srgb, var(--login-blue) 25%, var(--login-line));
+  border-radius: 13px;
+  color: var(--c-text);
+  background: var(--c-primary-soft);
+}
+
+.guest-access-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  color: var(--login-blue);
+  background: color-mix(in srgb, var(--login-surface) 72%, transparent);
+}
+
+.guest-access-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.guest-access-notice strong,
+.guest-access-notice small {
+  display: block;
+}
+
+.guest-access-notice strong {
+  color: var(--c-text);
+  font-size: 12px;
+}
+
+.guest-access-notice small {
+  margin-top: 2px;
+  color: var(--c-text);
+  font-size: 10.5px;
+  line-height: 1.55;
+}
+
 .registration-guard-notice {
   margin: 0 0 12px;
   padding: 9px 12px;

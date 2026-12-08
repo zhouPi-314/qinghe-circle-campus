@@ -131,7 +131,7 @@ def register_error_handlers(app: Flask) -> None:
     def handle_app_error(err: AppError):
         if isinstance(err, LoginRequiredError):
             target = request.full_path if request.query_string else request.path
-            return redirect(url_for("auth.login", next=target))
+            return redirect(url_for("auth.login", next=target, guest=1))
         return _render_error(
             err.status_code, err.title, err.message, _default_next_step(err.status_code)
         )

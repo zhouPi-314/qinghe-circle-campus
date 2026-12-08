@@ -1,10 +1,24 @@
 {% extends "base.html" %}
-{% block title %}物品发现 - 青禾流转{% endblock %}
+{% block title %}物品发现 - 清荷流转{% endblock %}
 {% block content %}
-<section class="card">
-  <h1>物品发现</h1>
-  <p class="page-lead">有些东西，不必拥有也能用好。筛选本校物品并按当前状态申请。</p>
+<section class="card module-hero">
+  <div>
+    <p class="home-kicker">CAMPUS MARKETPLACE</p>
+    <h1>物品发现</h1>
+    <p class="page-lead">有些东西，不必拥有也能用好。筛选本校物品并按当前状态申请。</p>
+  </div>
+  <div class="module-hero-meta">
+    <span class="module-meta-chip">同校可见</span>
+    <span class="module-meta-chip">状态可追踪</span>
+    <span class="module-meta-chip">交接留痕</span>
+  </div>
+</section>
 
+<section class="card">
+  <div class="module-section-head">
+    <h2>筛选流转清单</h2>
+    <p>先缩小范围，再比较是否适合现在使用。</p>
+  </div>
   <form method="get" action="{{ url_for('items.discover') }}" class="filter-form">
     <input type="text" name="q" value="{{ filters.q }}" placeholder="搜索名称或描述">
     <select name="category">
@@ -31,6 +45,10 @@
 </section>
 
 <section class="card">
+  <div class="module-section-head">
+    <h2>正在流转</h2>
+    <a class="home-text-link" href="{{ url_for('items.new_item') }}">发布我的闲置</a>
+  </div>
   {% if items %}
     <div class="item-grid">
       {% for item in items %}

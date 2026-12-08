@@ -126,10 +126,13 @@ class TestIdentityFlow:
         )
         assert resp.status_code == 400
 
-    def test_index_redirects_anonymous_to_identity(self, client):
+    def test_index_shows_public_landing_to_anonymous(self, client):
         resp = client.get("/")
-        assert resp.status_code == 302
-        assert "/auth/" in resp.headers["Location"]
+        assert resp.status_code == 200
+        html = resp.get_data(as_text=True)
+        assert "清荷流转" in html
+        assert "一站式" in html
+        assert "登录 / 注册" in html
 
     def test_login_page_has_accessible_enterprise_form(self, client):
         page = client.get("/auth/identity").get_data(as_text=True)
@@ -585,8 +588,8 @@ class TestLogin:
         resp = submit_login(client, page, "2024002", "wrongpass", follow=False)
         html = resp.get_data(as_text=True)
         assert "账号或密码不正确" in html
-        # 未建立会话：访问首页仍跳登录
-        assert client.get("/", follow_redirects=False).status_code == 302
+        # 未建立会话：首页回到公开介绍页
+        assert client.get("/", follow_redirects=False).status_code == 200
 
     def test_login_cross_university_rejected(self, client, app, school):
         """FR-A08：学生账号必须属于所选学校；外校账号在所选学校下不可登录。"""
@@ -668,7 +671,7 @@ class TestAdminLogin:
             follow_redirects=True,
         )
         assert "选择登录身份" in resp.get_data(as_text=True)
-        assert client.get("/", follow_redirects=False).status_code == 302
+        assert client.get("/", follow_redirects=False).status_code == 200
 
 
 class TestUniversityAdminLogin:

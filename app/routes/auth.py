@@ -157,6 +157,7 @@ def _render_login(
     target: str | None,
     field_errors: dict[str, str],
     identifier_value: str,
+    guest_notice: bool = False,
     status: int = 200,
 ):
     campus_display = _student_context_display()
@@ -170,6 +171,7 @@ def _render_login(
         identifier_value=identifier_value,
         campus_display=campus_display,
         next_target=target,
+        guest_notice=guest_notice,
         **_login_verification_context(),
     )
     return (response, status) if status != 200 else response
@@ -216,6 +218,7 @@ def identity():
         target=target,
         field_errors={},
         identifier_value="",
+        guest_notice=request.values.get("guest") == "1",
     )
 
 
@@ -276,6 +279,7 @@ def login():
     """
     target = _target_from_request()
     role = session_auth.get_identity_role()
+    guest_notice = request.values.get("guest") == "1"
 
     field_errors: dict[str, str] = {}
     identifier_value = ""
@@ -296,6 +300,7 @@ def login():
                 target=target,
                 field_errors={},
                 identifier_value="",
+                guest_notice=guest_notice,
                 status=400,
             )
         if role == "student" and session.get(session_auth.SESSION_UNIVERSITY_ID) is None:
@@ -310,6 +315,7 @@ def login():
                 target=target,
                 field_errors=field_errors,
                 identifier_value=request.form.get("identifier", ""),
+                guest_notice=guest_notice,
                 status=400,
             )
 
@@ -340,6 +346,7 @@ def login():
         target=target,
         field_errors=field_errors,
         identifier_value=identifier_value,
+        guest_notice=guest_notice,
     )
 
 

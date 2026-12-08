@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ role_display }}登录 - 青禾流转</title>
+  <title>{{ role_display }}登录 - 清荷流转</title>
   <script>
     (() => {
       try {
@@ -24,7 +24,7 @@
     <section class="brand-panel" aria-labelledby="brand-title">
       <div class="brand-ambient" aria-hidden="true"></div>
       <header class="brand-lockup">
-        <a class="brand-mark-link" href="{{ url_for('auth.login') }}" aria-label="返回青禾流转登录页">
+        <a class="brand-mark-link" href="{{ url_for('auth.login') }}" aria-label="返回清荷流转登录页">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 48 48" role="img">
               <path d="M12 29c1-10 8-17 18-18-1 10-8 17-18 18Z"></path>
@@ -33,7 +33,7 @@
             </svg>
           </span>
           <span>
-            <strong>青禾流转</strong>
+            <strong>清荷流转</strong>
             <small>Qinghe Circle Campus</small>
           </span>
         </a>
@@ -163,6 +163,18 @@
           {{ identity_config[role].intro if role else '请先在右上角选择登录身份。' }}
         </p>
 
+        {% if guest_notice %}
+          <div class="guest-access-notice" role="status">
+            <span class="guest-access-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.6 2.9 8.1 7 10 4.1-1.9 7-5.4 7-10V6l-7-3Z"></path><path d="M12 10v4"></path><path d="M12 17h.01"></path></svg>
+            </span>
+            <span>
+              <strong>游客权限不足</strong>
+              <small>你可以先浏览首页了解平台；查看物品、发起申请、参与公益或进入管理工作区，需要登录或注册后使用。</small>
+            </span>
+          </div>
+        {% endif %}
+
         <p id="role-required-notice" class="login-alert role-required-notice" role="status" {% if role %}hidden{% endif %}>
           未选择身份，请先在右上角选择登录身份。
         </p>
@@ -202,6 +214,7 @@
         <form id="login-form" class="login-form" method="post" action="{{ url_for('auth.login') }}" data-role="{{ role or '' }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" name="next" value="{{ next_target or '' }}">
+          {% if guest_notice %}<input type="hidden" name="guest" value="1">{% endif %}
           <input type="hidden" name="role" id="selected-role" value="{{ role or '' }}">
 
           <div class="form-field {% if field_errors.identifier %}has-error{% endif %}">
@@ -312,7 +325,7 @@
           </div>
 
           <button class="submit-button" type="submit" {% if not role %}disabled{% endif %}>
-            <span>进入青禾流转</span>
+            <span>进入清荷流转</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m14 7 5 5-5 5"></path></svg>
           </button>
         </form>
@@ -329,7 +342,7 @@
       </div>
 
       <footer class="panel-footer">
-        <span>青禾流转 · 校园循环共享平台</span>
+        <span>清荷流转 · 校园循环共享平台</span>
         <span>仅限本校用户访问</span>
       </footer>
     </section>
